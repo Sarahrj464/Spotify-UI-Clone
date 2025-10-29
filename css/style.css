@@ -1,0 +1,626 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+
+:root {
+  --a: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Roboto", sans-serif;
+}
+body {
+  background: black;
+  color: white;
+}
+
+body,
+html {
+  height: 100%;
+  margin: 0;
+}
+
+.close {
+  display: none;
+}
+
+.left {
+  width: 25vw;
+  padding: 10px;
+}
+
+.right {
+  width: 75vw;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.home {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.home ul li {
+  display: flex;
+  gap: 15px;
+  width: 20px;
+  list-style: none;
+  padding-top: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.heading {
+  display: flex;
+  gap: 15px;
+  width: 344px;
+  list-style: none;
+  padding-top: 23px 14px;
+  font-weight: bold;
+  align-items: center;
+  font-size: 13px;
+}
+
+.heading img {
+  width: 25px;
+}
+
+.library {
+  min-height: 80vh;
+  position: relative;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.footer {
+  display: flex;
+  color: grey;
+  font-size: 10px;
+  gap: 13px;
+  position: absolute;
+  bottom: 0;
+  padding: 10px 0;
+}
+
+.footer a {
+  color: gray;
+}
+
+.right {
+  margin: 16px 0;
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  background: rgb(34, 34, 34);
+}
+
+.header .bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* keeps it above all other content */
+  background-color: #fff; /* or your theme color */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* optional for depth */
+}
+
+.header > * {
+  padding: 20px;
+}
+
+.spotifyPlaylists {
+  padding: 16px;
+}
+
+.spotifyPlaylists h1 {
+  padding: 16px;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.card {
+  width: 210px;
+  flex-shrink: 0;
+  padding: 10px;
+  background: #252525;
+  border-radius: 5px;
+  position: relative;
+  transition: all 0.9s;
+  font-size: 16px;
+}
+
+.card:hover {
+  background: rgb(105, 103, 103);
+  cursor: pointer;
+  --a: 1;
+}
+
+.card > * {
+  padding-top: 10px;
+}
+
+.card img {
+  width: 100%;
+  object-fit: contain;
+}
+
+.cardContainer {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 15px;
+  gap: 20px;
+  overflow-y: auto;
+  max-height: 85vh;
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.image-wrapper img {
+  width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.play-button {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  width: 24px;
+  height: 24px;
+  background-color: #1fdf64;
+  border-radius: 50%;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 1s ease-out;
+  opacity: 0;
+}
+
+.card:hover .play-button {
+  opacity: 1;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.signUpBtn {
+  background: rgb(34, 34, 34);
+  color: rgb(156, 148, 148);
+  font-weight: bold;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 16px;
+  margin-right: 15px;
+}
+
+.signUpBtn:hover {
+  font-size: 17px;
+  color: white;
+}
+
+.loginBtn {
+  background: white;
+  border-radius: 22px;
+  color: black;
+  padding: 10px;
+  cursor: pointer;
+  width: 80px;
+  font-size: 15px;
+}
+
+.loginBtn:hover {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.playbar {
+  position: fixed;
+  bottom: 10px;
+  margin-left: -15px;
+  width: 69.5vw;
+  height: 60px;
+  background: #dad5d5;
+  filter: invert(1);
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.playNow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.playNow span {
+  font-size: 15px;
+  padding: 10px;
+}
+
+/* --------------------------------------------------------------------------------- */
+.hamburger {
+  display: none;
+}
+
+.hamburgerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.nashInfo,
+.nashTime {
+  min-width: 100px;
+  max-width: 200px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: black;
+  padding: 0 12px;
+  font-size: 1em;
+  width: 250px;
+}
+
+.nashTime {
+  width: 125px;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-left: -20px;
+  cursor: pointer;
+}
+
+.volume input[type="range"] {
+  width: 100px;
+  height: 4px;
+  accent-color: orange;
+  mix-blend-mode: difference;
+  cursor: pointer;
+  margin: 6px;
+  padding: 18p;
+}
+
+.timeVol {
+  display: flex;
+  flex-direction: row; /* horizontal layout */
+  justify-content: center;
+  align-items: center;
+  gap: 10px; /* spacing between duration and volume */
+}
+
+.nasheedbuttons img {
+  cursor: pointer;
+}
+
+.nasheedbuttons {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: black;
+  gap: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.nasheedbuttons i {
+  font-size: 20px;
+  width: 24px;
+  height: 24px;
+  display: inline-block;
+  text-align: center;
+  line-height: 24px;
+}
+
+.nasheedList {
+  overflow: auto;
+  height: 544px;
+  margin-bottom: 44px;
+}
+
+.nasheedList .info {
+  font-size: 14px;
+  width: 344px;
+}
+
+.nasheedList ul {
+  padding: 0 12px;
+}
+
+.nasheedList ul li {
+  list-style-type: decimal;
+  display: flex;
+  gap: 18px;
+  cursor: pointer;
+  padding: 10px;
+  border: 1px solid white;
+  margin: 17px 0;
+  border-radius: 5px;
+  justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+.seekBar {
+  height: 4px;
+  width: 95%;
+  margin: 6px;
+  position: absolute;
+  bottom: 0;
+  background-color: black;
+  cursor: pointer;
+}
+
+.aboveBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.circle {
+  width: 13px;
+  height: 13px;
+  position: relative;
+  background-color: rgb(0, 0, 0);
+  border-radius: 13px;
+  bottom: 6px;
+  left: 0%;
+  transition: left 0.5s;
+}
+
+/* --------------------------------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .left {
+    position: absolute;
+    left: -130%;
+    transition: all 0.3s;
+    z-index: 1;
+    width: 370px;
+    background: black;
+    padding: 0;
+    position: fixed;
+    top: 0;
+  }
+
+  .left .close {
+    position: absolute;
+    right: 30px;
+    top: 25px;
+    width: 30px;
+  }
+
+  .right {
+    margin: 0;
+    width: 100vw;
+  }
+
+  .playbar {
+    /* width: calc(100vw - 42px); */
+    width: calc(100vw - 60px);
+  }
+
+  .seekBar {
+    /* width: calc(100vw - 50px); */
+    width: calc(100vw - 70px);
+  }
+  .hamburger {
+    display: block;
+  }
+
+  .cardContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+    max-width: 100%;
+    overflow-y: visible;
+    max-height: none;
+  }
+
+  .card {
+    width: 45vw;
+    max-width: 300px;
+    min-width: 240px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #252525;
+    margin-bottom: 20px;
+  }
+
+  .close {
+    display: block;
+  }
+
+  .playbar {
+    width: calc(100vw - 40px);
+    height: 80px; /* Increased height for breathing room */
+    padding: 20px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center everything vertically */
+    align-items: center;
+  }
+
+  .aboveBar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 35px; /* Adds vertical spacing between name, buttons, and duration */
+    margin: 10px 0;
+    width: 100%;
+  }
+
+  .nashInfo,
+  .nashTime {
+    font-size: 14px;
+    color: black;
+    text-align: center;
+    width: auto;
+    padding-bottom: 4px;
+  }
+
+  .nashInfo {
+    margin-top: -15px;
+  }
+
+  .nashTime {
+    margin-top: -15px;
+  }
+
+  .info div {
+    word-break: break-all;
+  }
+
+  .nasheedbuttons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 6px 0;
+    margin-top: -28px;
+  }
+
+  .seekBar {
+    width: calc(100vw - 70px);
+    margin-bottom: 8px;
+  }
+
+  .volume {
+    /* display: flex;
+    align-items: center;
+    justify-content: center; */
+    gap: 15px;
+    margin: 22px 0 0 -178px;
+  }
+
+  .volume input[type="range"] {
+    width: 120px;
+    height: 4px;
+    accent-color: orange;
+    margin: 0;
+    padding: 0;
+  }
+
+  .range input {
+    cursor: pointer;
+  }
+
+  .timeVol {
+    gap: 30px; /* creates vertical space between duration and volume */
+  }
+}
+
+@media (max-width: 500px) {
+  .card {
+    width: 90vw;
+    /* width: 100%; */
+    max-width: 400px;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #252525;
+    margin-bottom: 20px;
+  }
+
+  .card img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .card h2 {
+    font-size: 16px;
+    margin: 10px 0 4px;
+    text-align: center;
+  }
+
+  .card p {
+    font-size: 14px;
+    text-align: center;
+    margin: 0;
+  }
+
+  .cardContainer {
+    gap: 20px;
+    padding: 10px;
+    max-height: unset;
+    overflow-y: unset;
+  }
+
+  .header > * {
+    padding: 2px;
+  }
+
+  .buttons > * {
+    margin: 0 6px;
+  }
+
+  .spotifyPlaylists h1 {
+    padding: 4px;
+  }
+
+  .library {
+    height: 85vh;
+  }
+
+  .left {
+    position: fixed;
+    top: 0;
+    width: 100vw;
+  }
+
+  .hamburger {
+    width: 9vw;
+    margin-top: 5px;
+    margin-left: 10px;
+  }
+}
